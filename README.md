@@ -30,7 +30,7 @@ Beyond fixes, the next feature I want is to [minify](https://en.wikipedia.org/wi
 
 I also want to make the thing way faster:
 
-- Use `BufWriter` to avoid flushing every line
+- ~~Use `BufWriter` to avoid flushing every line~~
 - Rather than `.lines`, which allocates new strings, read the whole file or pass in a buffer to `.read_line`
 - `io::copy(&mut File::open(&css_path)?, &mut out)` -> I don't need to read in the file. I can stream it to output. Then, I can save files and loop through them the end for deferred js.
 - Byte-level matching may be faster?
