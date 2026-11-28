@@ -21,11 +21,21 @@ The implementation is neither complete nor ready for general use. I still have a
 - Support includes that aren't on their own line (currently they break, as does a `</body>` that isn't on its own line when using `defer`)
 - Match tags regardless of attribute order and quote style (currently only `<link rel="stylesheet" href="...">` and `<script src="...">` work)
 - Handle `<script type="module">`
+- Handle `<script src="demo_async.js" async/>`
 - Handle root-absolute paths (`/style.css`) and skip remote URLs instead of panicking
 - Preserve indentation so `<pre>` and `<textarea>` content isn't altered
 - Inline other assets such as images and fonts
 
-Beyond fixes, the next feature I want is to [minify](https://en.wikipedia.org/wiki/Minification_(programming)) the CSS, HTML, and JS. After that, I may tackle [bundling](https://en.wikipedia.org/wiki/Module_bundler) and/or [tree shaking](https://en.wikipedia.org/wiki/Tree_shaking).
+Beyond fixes, the next feature I want is to [minify](https://en.wikipedia.org/wiki/Minification_(programming)) the CSS, HTML, and JS. After that, I may tackle [bundling](https://en.wikipedia.org/wiki/Module_bundler) and/or [tree shaking](https://en.wikipedia.org/wiki/Tree_shaking). 
+
+I also want to make the thing way faster:
+
+- Use `BufWriter` to avoid flushing every line
+- Rather than `.lines`, which allocates new strings, read the whole file or pass in a buffer to `.read_line`
+- `io::copy(&mut File::open(&css_path)?, &mut out)` -> I don't need to read in the file. I can stream it to output. Then, I can save files and loop through them the end for deferred js.
+- Byte-level matching may be faster?
+- I could look into threading, but I'm not convinced that is the right call
+- Build settings?
 
 ## Why Am I Making This?
 
