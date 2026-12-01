@@ -119,7 +119,7 @@ fn main() -> ExitCode {
 
   if args.len() == 0 {
     eprintln!("inlay needs at least one path to an HTML file.");
-    exit(1);
+    return ExitCode::FAILURE;
   }
 
   let stdout = io::stdout();
