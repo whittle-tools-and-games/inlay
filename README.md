@@ -25,6 +25,9 @@ The implementation is neither complete nor ready for general use. I still have a
 - Handle root-absolute paths (`/style.css`) and skip remote URLs instead of panicking
 - Preserve indentation so `<pre>` and `<textarea>` content isn't altered
 - Inline other assets such as images and fonts
+- What if a js file has `<script>` as part of the code? I need intelligent parsing...
+- Handle remote files (JS, CSS, Images, etc.)
+- Handle other file formats (mp4, png, etc.)
 
 Beyond fixes, the next feature I want is to [minify](https://en.wikipedia.org/wiki/Minification_(programming)) the CSS, HTML, and JS. After that, I may tackle [bundling](https://en.wikipedia.org/wiki/Module_bundler) and/or [tree shaking](https://en.wikipedia.org/wiki/Tree_shaking). 
 
